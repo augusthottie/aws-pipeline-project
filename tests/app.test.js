@@ -1,5 +1,6 @@
-const request = require('supertest');
-const app = require('../src/app');
+import { describe, it, expect } from 'bun:test';
+import request from 'supertest';
+import app from '../src/app.js';
 
 describe('API Endpoints', () => {
   describe('GET /health', () => {

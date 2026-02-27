@@ -1,27 +1,33 @@
 version: 0.2
 
-# This file tells CodeBuild what to do at each phase of the build.
-# Think of it like a GitHub Actions workflow but for AWS.
 
 phases:
   install:
     runtime-versions:
       nodejs: 18
     commands:
-      - echo "Installing dependencies..."
-      - npm ci
+      - echo "Installing Bun..."
+      - curl -fsSL https://bun.sh/install | bash
+      - export BUN_INSTALL="$HOME/.bun"
+      - export PATH="$BUN_INSTALL/bin:$PATH"
+      - bun --version
 
   pre_build:
     commands:
+      - export BUN_INSTALL="$HOME/.bun"
+      - export PATH="$BUN_INSTALL/bin:$PATH"
+      - echo "Installing dependencies..."
+      - bun install --frozen-lockfile
       - echo "Running tests..."
-      - npm test
+      - bun test
       - echo "Tests passed successfully"
 
   build:
     commands:
+      - export BUN_INSTALL="$HOME/.bun"
+      - export PATH="$BUN_INSTALL/bin:$PATH"
       - echo "Build started on $(date)"
       - echo "Creating deployment artifact..."
-      # Stamp the build with version info
       - export APP_VERSION=$(node -p "require('./package.json').version")-$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | head -c 8)
       - echo "App version $APP_VERSION"
 
