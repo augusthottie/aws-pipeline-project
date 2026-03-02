@@ -29,13 +29,13 @@ CodeCommit → CodeBuild → [Approval Gate] → CodeDeploy
 
 ```bash
 # Install dependencies
-npm install
+bun install
 
 # Run in development mode (auto-restart on changes)
-npm run dev
+bun run dev
 
 # Run tests
-npm test
+bun test
 ```
 
 ## API Endpoints
