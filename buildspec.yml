@@ -1,18 +1,30 @@
 version: 0.2
 
-
 phases:
+  install:
+    runtime-versions:
+      nodejs: 18
+    commands:
+      - echo "Installing Bun..."
+      - curl -fsSL https://bun.sh/install | bash
+      - export BUN_INSTALL="$HOME/.bun"
+      - export PATH="$BUN_INSTALL/bin:$PATH"
+      - bun --version
+
   pre_build:
     commands:
-      - echo "Bun $(bun --version)"
+      - export BUN_INSTALL="$HOME/.bun"
+      - export PATH="$BUN_INSTALL/bin:$PATH"
       - echo "Installing dependencies..."
       - bun install --frozen-lockfile
       - echo "Running tests..."
       - bun test
-      - echo "Tests passed"
+      - echo "Tests passed successfully"
 
   build:
     commands:
+      - export BUN_INSTALL="$HOME/.bun"
+      - export PATH="$BUN_INSTALL/bin:$PATH"
       - echo "Build started on $(date)"
       - export APP_VERSION=$(bun -e "console.log(require('./package.json').version)")-$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | head -c 8)
       - echo "App version $APP_VERSION"
@@ -28,3 +40,8 @@ artifacts:
     - "node_modules/**"
     - ".git/**"
     - "tests/**"
+
+cache:
+  paths:
+    - 'node_modules/**/*'
+    - '/root/.bun/**/*'
