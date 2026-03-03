@@ -5,7 +5,6 @@ echo "Running after_install..."
 
 cd /home/ec2-user/app
 
-# Install production dependencies with Bun
 echo "Installing dependencies with Bun..."
 bun install --production
 

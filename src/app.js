@@ -16,7 +16,6 @@ app.get('/health', (req, res) => {
 // Root endpoint
 app.get('/', (req, res) => {
   res.json({
-    message: 'AWS CI/CD Pipeline Demo API and Architecture',
     message: 'AWS CI/CD Pipeline Demo API - v2 Blue/Green Deploy',
     author: 'Jessica Chioma Chimex',
     endpoints: {
