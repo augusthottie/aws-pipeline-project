@@ -1,9 +1,6 @@
 #!/bin/bash
 set -e
 
-echo "Simulating deployment validation failure"
-exit 1
-
 echo "Validating service..."
 
 sleep 5
