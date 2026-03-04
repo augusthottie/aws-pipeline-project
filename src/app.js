@@ -5,7 +5,7 @@ app.use(express.json());
 
 // Health check endpoint - critical for ALB health checks and CodeDeploy
 app.get('/health', (req, res) => {
-  res.status(200).json({
+  res.status(500).json({
     status: 'healthy',
     timestamp: new Date().toISOString(),
     version: process.env.APP_VERSION || '1.0.0',
