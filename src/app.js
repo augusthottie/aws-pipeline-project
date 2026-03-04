@@ -22,6 +22,7 @@ app.get('/', (req, res) => {
       health: '/health',
       info: '/info',
       deploy: '/deploy-info',
+      
     },
   });
 });
